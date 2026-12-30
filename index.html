@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 — Our Vision Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1f1b16; --ink-soft:#5b5248; --paper:#f6f0e6; --paper-2:#efe5d4; --cork:#c9a77c;
+  --accent:#c8553d; --accent-2:#2f6f62; --gold:#d9a441; --plum:#6b4a7a; --sky:#3f6e9a;
+  --card:#fffdf8; --shadow:0 10px 30px rgba(40,25,10,.18); --shadow-lg:0 24px 60px rgba(40,25,10,.28);
+  --serif:"Fraunces",Georgia,serif; --hand:"Caveat","Segoe Print",cursive; --sans:"Inter",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.55;overflow-x:hidden;
+  background-image:radial-gradient(rgba(120,90,50,.07) 1px,transparent 1px);background-size:18px 18px}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+h1,h2,h3{font-family:var(--serif);line-height:1.1}
+.wrap{width:min(1200px,92vw);margin:0 auto}
+
+/* progress bar */
+#scrollbar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--gold),var(--accent-2));z-index:100}
+
+/* nav */
+nav{position:fixed;top:14px;left:50%;transform:translate(-50%,-120%);z-index:90;background:rgba(255,253,248,.82);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(0,0,0,.06);border-radius:999px;
+  padding:6px;display:flex;gap:2px;box-shadow:var(--shadow);transition:transform .6s var(--ease)}
+nav.show{transform:translate(-50%,0)}
+nav a{font-size:.82rem;font-weight:500;color:var(--ink-soft);text-decoration:none;padding:8px 14px;border-radius:999px;transition:.25s}
+nav a:hover{color:var(--ink);background:rgba(0,0,0,.04)}
+nav a.active{background:var(--ink);color:#fff}
+@media(max-width:760px){nav{overflow-x:auto;max-width:94vw;scrollbar-width:none}nav a{white-space:nowrap;padding:8px 11px}}
+
+/* hero */
+.hero{min-height:100vh;position:relative;display:grid;place-items:center;text-align:center;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 40%,#fff8ec 0%,var(--paper) 55%,var(--paper-2) 100%)}
+.hero-inner{position:relative;z-index:3;padding:0 20px}
+.year{font-family:var(--serif);font-weight:800;font-size:clamp(7rem,24vw,19rem);line-height:.85;letter-spacing:-.04em}
+.year .letter{background:linear-gradient(120deg,var(--accent) 0%,var(--gold) 35%,var(--accent-2) 70%,var(--plum) 100%);background-size:400% 400%;
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero h1{font-size:clamp(1.4rem,3.4vw,2.5rem);font-weight:400;letter-spacing:.35em;text-transform:uppercase;margin-top:.4rem}
+.hero .tag{font-family:var(--hand);font-size:clamp(1.5rem,3vw,2.2rem);color:var(--ink-soft);margin-top:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:1.8rem}
+.chip{background:var(--card);border:1px solid rgba(0,0,0,.08);padding:8px 16px;border-radius:999px;font-size:.88rem;box-shadow:0 3px 10px rgba(0,0,0,.05);
+  opacity:0;transform:translateY(14px);animation:rise .8s var(--ease) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.hero .letter{display:inline-block;opacity:0;transform:translateY(60px) rotate(8deg);animation:rise 1s var(--ease) forwards,shimmer 12s ease-in-out infinite}
+.float-photo{position:absolute;width:clamp(110px,13vw,190px);background:#fff;padding:8px 8px 28px;box-shadow:var(--shadow);z-index:1;
+  opacity:0;animation:dropIn 1.2s var(--ease) forwards;will-change:transform,translate;
+  translate:var(--mx,0px) calc(var(--my,0px) + var(--sy,0px));transition:translate .8s var(--ease)}
+.float-photo img{aspect-ratio:1;object-fit:cover;width:100%;filter:saturate(.95)}
+@keyframes dropIn{from{opacity:0;transform:translateY(-40px) rotate(var(--r)) scale(1.1)}to{opacity:.92;transform:rotate(var(--r))}}
+@media(max-width:760px){.float-photo{display:none}.float-photo.keep{display:block;width:90px}}
+.scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;color:var(--ink-soft);z-index:3}
+.scroll-cue::after{content:"";display:block;width:1px;height:42px;margin:10px auto 0;background:var(--ink-soft);animation:cue 2s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+.countdown{margin-top:1.6rem;font-size:.85rem;color:var(--ink-soft);letter-spacing:.08em}
+.countdown b{font-family:var(--serif);font-size:1.3rem;color:var(--ink)}
+
+/* sections */
+section{padding:110px 0 70px;position:relative}
+.sec-head{text-align:center;margin-bottom:54px}
+.sec-head .num{font-family:var(--hand);font-size:1.6rem;color:var(--accent)}
+.sec-head h2{font-size:clamp(2rem,5vw,3.6rem);font-weight:600}
+.sec-head p{color:var(--ink-soft);max-width:620px;margin:.8rem auto 0}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* corkboard collage */
+.board{background:var(--cork);border-radius:18px;padding:clamp(24px,4vw,50px);position:relative;box-shadow:inset 0 0 80px rgba(70,40,10,.35),var(--shadow-lg);
+  border:14px solid #7a5534;background-image:radial-gradient(rgba(90,55,20,.35) 1.2px,transparent 1.4px),radial-gradient(rgba(255,230,190,.25) 1px,transparent 1.2px);
+  background-size:9px 9px,13px 13px;background-position:0 0,4px 6px}
+.collage{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:34px 26px}
+.polaroid{background:#fffdf7;padding:11px 11px 14px;box-shadow:0 8px 18px rgba(30,15,0,.35);transform:rotate(var(--r,0deg));
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease);cursor:pointer;position:relative;outline:none}
+.polaroid:hover,.polaroid:focus-visible{transform:rotate(0) scale(1.06) translateY(-6px);box-shadow:0 26px 50px rgba(30,15,0,.45);z-index:5}
+.polaroid .ph{aspect-ratio:4/3.3;overflow:hidden;background:linear-gradient(135deg,var(--gold),var(--accent))}
+.polaroid img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.polaroid:hover img{transform:scale(1.08)}
+.polaroid .cap{font-family:var(--hand);font-size:1.55rem;text-align:center;margin-top:8px;line-height:1.05}
+.polaroid .sub{font-size:.72rem;text-align:center;color:var(--ink-soft);letter-spacing:.12em;text-transform:uppercase}
+.pin{position:absolute;top:-9px;left:50%;width:18px;height:18px;border-radius:50%;transform:translateX(-50%);
+  background:radial-gradient(circle at 35% 30%,#fff9 0 18%,var(--pc,#c8553d) 30%);box-shadow:0 4px 5px rgba(0,0,0,.35);z-index:2}
+.tape{position:absolute;top:-12px;left:50%;width:86px;height:24px;transform:translateX(-50%) rotate(var(--tr,-4deg));
+  background:rgba(255,236,170,.72);box-shadow:0 1px 3px rgba(0,0,0,.12);z-index:2}
+.note-card{background:#fff6a8;padding:20px 18px;font-family:var(--hand);font-size:1.55rem;line-height:1.15;box-shadow:0 8px 16px rgba(30,15,0,.3);
+  transform:rotate(var(--r,2deg));display:flex;align-items:center;justify-content:center;text-align:center;min-height:170px;position:relative;transition:transform .5s var(--ease)}
+.note-card:hover{transform:rotate(0) scale(1.04)}
+.word{font-family:var(--serif);font-weight:800;font-size:clamp(1.8rem,3vw,2.6rem);color:#fff;background:var(--ink);padding:6px 16px;align-self:center;justify-self:center;
+  transform:rotate(var(--r,-3deg));box-shadow:0 8px 16px rgba(0,0,0,.3);letter-spacing:.02em}
+
+/* actions */
+.tabs{display:flex;justify-content:center;gap:8px;margin-bottom:34px;flex-wrap:wrap}
+.tab{padding:11px 22px;border-radius:999px;background:var(--card);border:1px solid rgba(0,0,0,.08);font-weight:500;transition:.3s var(--ease)}
+.tab:hover{transform:translateY(-2px)}
+.tab.on{background:var(--ink);color:#fff;box-shadow:var(--shadow)}
+.panel{display:none}
+.panel.on{display:block;animation:fadeUp .6s var(--ease)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.ring-row{display:flex;align-items:center;gap:22px;justify-content:center;margin-bottom:30px;flex-wrap:wrap}
+.ring{width:104px;height:104px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.ring .bg{stroke:rgba(0,0,0,.08)}
+.ring .fg{stroke:url(#grad);stroke-linecap:round;transition:stroke-dashoffset 1s var(--ease)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-weight:600;font-size:1.5rem}
+.ring-txt h3{font-size:1.5rem}.ring-txt p{color:var(--ink-soft);font-size:.92rem}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.group{background:var(--card);border-radius:16px;padding:24px;box-shadow:0 6px 20px rgba(40,25,10,.08);border:1px solid rgba(0,0,0,.04);position:relative;overflow:hidden}
+.group::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--gc,var(--accent))}
+.group h3{font-size:1.25rem;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+.group .hint{font-size:.82rem;color:var(--ink-soft);margin-bottom:14px}
+.check{display:flex;gap:12px;align-items:flex-start;padding:9px 6px;border-radius:10px;cursor:pointer;transition:background .2s;user-select:none}
+.check:hover{background:rgba(0,0,0,.035)}
+.check input{position:absolute;opacity:0;pointer-events:none}
+.box{flex:0 0 22px;height:22px;border-radius:7px;border:2px solid rgba(0,0,0,.25);display:grid;place-items:center;transition:.3s var(--ease);margin-top:1px}
+.box svg{width:13px;height:13px;stroke:#fff;stroke-width:3.2;fill:none;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .35s .05s var(--ease)}
+.check input:checked+.box{background:var(--gc,var(--accent-2));border-color:var(--gc,var(--accent-2));transform:scale(1.12)}
+.check input:checked+.box svg{stroke-dashoffset:0}
+.check input:focus-visible+.box{outline:3px solid var(--gold);outline-offset:2px}
+.check .t{transition:color .3s}
+.check input:checked~.t{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:rgba(0,0,0,.3)}
+.sublist{font-size:.85rem;color:var(--ink-soft);margin:2px 0 6px 40px;display:flex;flex-wrap:wrap;gap:6px}
+.sublist span{background:var(--paper);padding:3px 10px;border-radius:999px}
+.hobby-pick{margin-top:12px;padding:14px;border-radius:12px;background:var(--paper);display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.hobby-pick b{font-family:var(--hand);font-size:1.5rem;font-weight:700;color:var(--plum)}
+.btn{padding:9px 16px;border-radius:999px;background:var(--ink);color:#fff;font-size:.85rem;font-weight:500;transition:.3s var(--ease)}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid rgba(0,0,0,.2)}
+.reset-note{text-align:center;color:var(--ink-soft);font-size:.82rem;margin-top:22px}
+
+/* visions */
+.visions{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:26px}
+.vision{border-radius:20px;overflow:hidden;position:relative;min-height:440px;color:#fff;box-shadow:var(--shadow);cursor:pointer;isolation:isolate}
+.vision img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.4s var(--ease)}
+.vision::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(15,10,5,.55) 45%,rgba(15,10,5,.92) 100%);transition:.6s}
+.vision:hover img{transform:scale(1.07)}
+.vision .vc{position:absolute;inset:auto 0 0 0;padding:28px;transition:transform .7s var(--ease)}
+.vision .kick{font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;opacity:.85}
+.vision h3{font-size:1.9rem;margin:.3rem 0 .5rem}
+.vision .vtext{font-family:var(--hand);font-size:1.45rem;line-height:1.15;opacity:.95}
+.vision ul{list-style:none;margin-top:14px;max-height:0;overflow:hidden;transition:max-height .7s var(--ease),opacity .5s;opacity:0}
+.vision.open ul,.vision:hover ul{max-height:420px;opacity:1}
+.vision li{padding:4px 0 4px 22px;position:relative;font-size:.93rem}
+.vision li::before{content:"✦";position:absolute;left:0;color:var(--gold)}
+.vision .proj{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.vision .proj span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:3px 10px;border-radius:999px;font-size:.8rem;backdrop-filter:blur(4px)}
+
+/* missions */
+.missions{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.mission{background:var(--card);border-radius:16px;padding:22px;box-shadow:0 6px 18px rgba(40,25,10,.08);transition:transform .4s var(--ease),box-shadow .4s;position:relative}
+.mission:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.mission .ic{font-size:1.8rem}
+.mission h3{font-size:1.25rem;margin:8px 0 6px}
+.mission p{font-size:.9rem;color:var(--ink-soft);min-height:3em}
+.bar{height:8px;background:rgba(0,0,0,.07);border-radius:99px;margin-top:16px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--gold));transition:width .8s var(--ease)}
+.mrow{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:.82rem;color:var(--ink-soft)}
+.mrow input[type=range]{width:62%;accent-color:var(--accent)}
+.mrow b{font-family:var(--serif);color:var(--ink);font-size:1.05rem}
+.overall{max-width:620px;margin:0 auto 40px;text-align:center}
+.overall .bar{height:14px}
+.rule{margin:46px auto 0;max-width:760px;text-align:center;font-family:var(--hand);font-size:clamp(1.6rem,3vw,2.2rem);color:var(--accent-2);
+  padding:24px;border:2px dashed rgba(47,111,98,.35);border-radius:18px;background:rgba(255,255,255,.5)}
+
+/* lifestyle sticky notes */
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px}
+.sticky{padding:22px 18px 26px;min-height:150px;font-family:var(--hand);font-size:1.45rem;line-height:1.15;box-shadow:0 10px 16px -6px rgba(30,15,0,.35);
+  transform:rotate(var(--r));transition:transform .45s var(--ease),box-shadow .45s;position:relative;display:flex;flex-direction:column;gap:10px}
+.sticky:hover{transform:rotate(0) scale(1.07);box-shadow:0 22px 30px -8px rgba(30,15,0,.35);z-index:3}
+.sticky .em{font-size:1.9rem}
+.sticky::after{content:"";position:absolute;bottom:0;right:0;border-width:0 0 22px 22px;border-style:solid;border-color:transparent transparent rgba(0,0,0,.08) transparent;
+  box-shadow:-3px -3px 4px rgba(0,0,0,.06)}
+
+/* avoid */
+.avoid{background:#1d1a17;color:#efe7da;border-radius:28px;padding:clamp(34px,5vw,70px) clamp(20px,4vw,60px)}
+.avoid .sec-head p{color:#b8ab99}
+.avoid .sec-head .num{color:var(--gold)}
+.av-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.av{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:22px}
+.av h3{font-size:1.2rem;margin-bottom:12px;color:#fff;display:flex;gap:10px;align-items:center}
+.av li{list-style:none;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);position:relative;cursor:default;font-size:.93rem}
+.av li:last-child{border:0}
+.av li .x{position:relative;display:inline}
+.av li .x::after{content:"";position:absolute;left:-2px;right:-2px;top:55%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.av li:hover .x::after,.av.in li .x::after{transform:scaleX(1)}
+.av li:nth-child(1) .x::after{transition-delay:.1s}.av li:nth-child(2) .x::after{transition-delay:.25s}.av li:nth-child(3) .x::after{transition-delay:.4s}
+.av li:nth-child(4) .x::after{transition-delay:.55s}.av li:nth-child(5) .x::after{transition-delay:.7s}
+
+/* promise */
+.promise{text-align:center;padding:150px 0 120px;background:radial-gradient(ellipse at center,#fff8ec 0%,var(--paper) 70%)}
+.promise .kick{font-size:.8rem;letter-spacing:.35em;text-transform:uppercase;color:var(--accent)}
+.promise h2{font-size:clamp(1.7rem,4vw,3rem);font-weight:400;max-width:900px;margin:1.2rem auto;line-height:1.3}
+.promise h2 .w{opacity:.12;transition:opacity .6s}
+.promise h2 .w.lit{opacity:1}
+.promise .sign{font-family:var(--hand);font-size:clamp(1.7rem,3.4vw,2.6rem);color:var(--accent-2);margin-top:1.6rem;opacity:0;transform:translateY(20px);transition:1s var(--ease)}
+.promise .sign.in{opacity:1;transform:none}
+.heart{display:inline-block;color:var(--accent);animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
+footer{text-align:center;padding:30px 0 50px;color:var(--ink-soft);font-size:.82rem}
+footer .tools{display:flex;gap:10px;justify-content:center;margin-bottom:14px;flex-wrap:wrap}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:rgba(20,14,8,.0);pointer-events:none;transition:background .5s}
+.modal.on{background:rgba(20,14,8,.72);pointer-events:auto;backdrop-filter:blur(6px)}
+.modal .mbox{background:var(--card);max-width:880px;width:100%;border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;
+  transform:translateY(40px) scale(.94);opacity:0;transition:.55s var(--ease);max-height:90vh;box-shadow:var(--shadow-lg)}
+.modal.on .mbox{transform:none;opacity:1}
+.mbox img{width:100%;height:100%;object-fit:cover;min-height:300px}
+.mbox .mtxt{padding:34px;overflow:auto}
+.mbox .mtxt h3{font-size:2rem;margin:.3rem 0 .8rem}
+.mbox .mtxt .vtext{font-family:var(--hand);font-size:1.5rem;color:var(--accent-2);line-height:1.15;margin-bottom:12px}
+.mbox li{margin:6px 0 6px 18px}
+.mclose{position:absolute;top:18px;right:22px;width:44px;height:44px;border-radius:50%;background:#fff;font-size:1.4rem;box-shadow:var(--shadow);opacity:0;transition:.4s}
+.modal.on .mclose{opacity:1}
+@media(max-width:720px){.modal .mbox{grid-template-columns:1fr}.mbox img{max-height:240px;min-height:200px}}
+
+/* toast + confetti */
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,140%);background:var(--ink);color:#fff;padding:13px 22px;border-radius:999px;z-index:300;
+  font-size:.9rem;box-shadow:var(--shadow-lg);transition:transform .5s var(--ease)}
+.toast.on{transform:translate(-50%,0)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:250}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+@media print{nav,#scrollbar,.scroll-cue,footer .tools,.float-photo{display:none}.reveal{opacity:1;transform:none}section{padding:40px 0}}
+</style>
+</head>
+<body>
+<div id="scrollbar"></div>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8553d"/><stop offset=".5" stop-color="#d9a441"/><stop offset="1" stop-color="#2f6f62"/></linearGradient></defs></svg>
+
+<nav id="nav">
+  <a href="#board">Board</a><a href="#actions">Actions</a><a href="#visions">Visions</a>
+  <a href="#missions">Missions</a><a href="#lifestyle">Lifestyle</a><a href="#avoid">Boundaries</a><a href="#promise">Promise</a>
+</nav>
+
+<header class="hero" id="top">
+  <div id="floaters"></div>
+  <div class="hero-inner">
+    <div class="year" id="year" aria-label="2027"></div>
+    <h1>Our Vision Board</h1>
+    <p class="tag">A year of growth, health, creativity, love and building our future.</p>
+    <div class="chips" id="chips"></div>
+    <p class="countdown" id="countdown"></p>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</header>
+
+<main>
+  <section id="board">
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="num">the board</div><h2>The life we're pinning up</h2><p>Tap any photo to open the vision behind it.</p></div>
+      <div class="board reveal"><div class="collage" id="collage"></div></div>
+    </div>
+  </section>
+
+  <section id="actions">
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="num">01 · main to-do</div><h2>Our daily &amp; weekly actions</h2><p>The practical commitments that make the vision real. Ticks are saved on this device and reset each day, week and month.</p></div>
+      <div class="tabs reveal" role="tablist" id="tabs"></div>
+      <div id="panels"></div>
+      <p class="reset-note" id="resetNote"></p>
+    </div>
+  </section>
+
+  <section id="visions">
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="num">02 · visions</div><h2>The life we want to create</h2><p>Hover or tap a card to see what we want.</p></div>
+      <div class="visions" id="visionGrid"></div>
+    </div>
+  </section>
+
+  <section id="missions">
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="num">03 · missions</div><h2>Our big goals for 2027</h2><p>Drag a slider as we make progress. It's saved automatically.</p></div>
+      <div class="overall reveal"><div class="mrow" style="justify-content:center;gap:10px"><span>Overall progress</span><b id="overallPct">0%</b></div><div class="bar"><i id="overallBar"></i></div></div>
+      <div class="missions" id="missionGrid"></div>
+      <div class="rule reveal">Our rule: we do not have to accomplish everything at once.<br>We make consistent progress throughout the year.</div>
+    </div>
+  </section>
+
+  <section id="lifestyle">
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="num">04 · things to include</div><h2>Our 2027 lifestyle</h2><p>The little things that make everyday life enjoyable and meaningful.</p></div>
+      <div class="notes" id="notes"></div>
+    </div>
+  </section>
+
+  <section id="avoid">
+    <div class="wrap">
+      <div class="avoid">
+        <div class="sec-head reveal"><div class="num">05 · things to avoid</div><h2>Our boundaries</h2><p>Things we consciously want less of in our lives.</p></div>
+        <div class="av-grid" id="avGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="promise" id="promise">
+    <div class="wrap">
+      <div class="kick">Our 2027 promise</div>
+      <h2 id="promiseText">We will learn every week, move every day, create regularly, save consistently, spend meaningful time together and make room for happiness.</h2>
+      <p class="sign" id="sign">We are not chasing perfection.<br>We are building a life that we are proud of. <span class="heart">♥</span></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="tools">
+    <button class="btn ghost" id="exportBtn">Export progress</button>
+    <label class="btn ghost" style="cursor:pointer">Import progress<input type="file" id="importFile" accept="application/json" hidden></label>
+    <button class="btn ghost" id="printBtn">Print board</button>
+  </div>
+  2027 · Learn something new. Take care of ourselves. Make beautiful things. Build something meaningful. Enjoy life along the way.
+</footer>
+
+<div class="modal" id="modal" aria-hidden="true"><button class="mclose" id="mclose" aria-label="Close">×</button><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+<canvas id="confetti"></canvas>
+
+<script>
+(() => {
+const U = (id, w = 700) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=70`;
+const IMG = {
+  yoga:'1506126613408-eca07ce68773', run:'1476480862126-209bfaa8edc8', gym:'1534438327276-14e5300c3a48', bowl:'1512621776951-a57141f2eefd',
+  water:'1548839140-29a749e1cf4d', sleep:'1541781774459-bb2af2f05b55', library:'1481627834876-b7833e8f5570', ai:'1677442136019-21780ecad995',
+  stocks:'1611974789855-9c2a0a7236a3', paint:'1513364776144-60967b0f800f', cinema:'1489599849927-2ee91cede3ba', sew:'1556905055-8f358a7a47b2',
+  pottery:'1565193566173-7a0ee3dbe261', knit:'1584992236310-6edddc08acff', cake:'1578985545062-69928b1d9587', cards:'1513151233558-d860c5398176',
+  mosaic:'1541701494587-cb58502866ab', friends:'1529156069898-49953e39b3ac', couple:'1516589178581-6cd7833ae3b2', tea:'1544787219-7f47ccb76574',
+  canada:'1503614472-8c93d56e92ce', toronto:'1517935706615-2717063c2225', home:'1600596542815-ffad4c1539a9', wedding:'1519741497674-611481863552',
+  savings:'1579621970563-ebec7560ff3e', beach:'1507525428034-b723cf961d3e', cafe:'1554118811-1e0d58224f24', mountain:'1506905925346-21bda4d32df4',
+  coffee:'1495474472287-4d71bcdd2085', travel:'1488646953014-85cb44e25828', salad:'1490645935967-10de6ba17061'
+};
+const img = (k, w, alt = '') => `<img src="${U(IMG[k], w)}" alt="${alt}" loading="lazy" onerror="this.style.opacity=0">`;
+
+/* ---------- storage ---------- */
+const KEY = 'visionboard-2027';
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+let S = load();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+const pad = n => String(n).padStart(2, '0');
+const now = new Date();
+const dayKey = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+const weekKey = (() => { const d = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())); const day = d.getUTCDay() || 7;
+  d.setUTCDate(d.getUTCDate() + 4 - day); const y0 = new Date(Date.UTC(d.getUTCFullYear(), 0, 1)); return `${d.getUTCFullYear()}-W${pad(Math.ceil(((d - y0) / 864e5 + 1) / 7))}`; })();
+const monthKey = `${now.getFullYear()}-${pad(now.getMonth()+1)}`;
+const PERIOD = { daily: dayKey, weekly: weekKey, monthly: monthKey };
+S.checks = S.checks || {}; S.missions = S.missions || {};
+for (const p in PERIOD) if (!S.checks[p] || S.checks[p].period !== PERIOD[p]) S.checks[p] = { period: PERIOD[p], done: {} };
+save();
+
+/* ---------- data ---------- */
+const DATA = {
+  daily: [
+    { t:'Health & Fitness', ic:'🌿', c:'#2f6f62', items:['Move our bodies every day','Walk regularly, preferably in the morning','Eat balanced meals with sufficient protein, fruits and vegetables','Stay hydrated throughout the day','Practise stretching and spine/mobility exercises','Maintain a consistent sleeping routine'] },
+    { t:'One Hour of Learning', ic:'📚', c:'#3f6e9a', hint:'Monday to Friday', weekday:true, items:['Dedicate ONE focused hour to learning and upskilling','Use AI tools, websites, books, courses and tutorials','Write down useful things learned and try to apply them'],
+      topics:['Artificial Intelligence & emerging tech','Stock markets, investing & trading','Financial literacy & money management','Career & professional development','Business, marketing & entrepreneurship','Anything interesting or useful'] },
+    { t:'Hobbies & Personal Interests', ic:'🎨', c:'#6b4a7a', items:['Make time for at least one hobby today','Explore a different creative activity','Enjoy it for fun, relaxation and growth'], hobby:true },
+    { t:'Small Daily Habits', ic:'☕', c:'#c8553d', items:['Keep our phones away while sleeping','Wake up using an alarm clock','Enjoy morning tea outdoors whenever possible','Read books or interesting articles'] }
+  ],
+  weekly: [
+    { t:'Body & Food', ic:'💪', c:'#2f6f62', items:['Gym — session 1','Gym — session 2','Gym — session 3','One sport or physical activity: swimming, badminton or something new','Plan meals and prepare food for the week','Discover and try a new healthy recipe'] },
+    { t:'Together & Creative', ic:'💛', c:'#c8553d', items:['Weekly family drawing session','Plan one date or meaningful activity together','Make time for our creative businesses and projects','Review our learning progress and weekly accomplishments'] }
+  ],
+  monthly: [
+    { t:'Money & Future', ic:'🏡', c:'#d9a441', items:['Review savings, expenses and financial goals','Review progress on Canadian PR','Make progress towards our summer vacation'] },
+    { t:'Life & Growth', ic:'✨', c:'#6b4a7a', items:['Plan at least one family outing or special experience','Complete creative projects and publish new content','Try something new or learn a new practical skill','Review our routines and adjust what isn\'t working'] }
+  ]
+};
+const HOBBIES = ['Drawing & painting','Watching a great movie','Sewing our own clothes','Saree pleating practice','Pottery & clay work','Knitting or crochet','Cartoon & animation','Digital art & AI experiments','A DIY handmade project'];
+
+const VISIONS = [
+  { k:'Health & Wellness', ic:'🌿', im:'yoga', v:'A healthy, strong, energetic body and a lifestyle that makes us feel good.',
+    w:['Build strength and muscle','Improve fitness, flexibility and stamina','Feel comfortable and confident in our bodies','Develop healthy eating habits','Be active and energetic','Prioritize physical and mental well-being'] },
+  { k:'Love & Family', ic:'💛', im:'couple', v:'A happy, connected family with meaningful memories and strong relationships.',
+    w:['Spend more quality time together','Continue family drawing traditions','Make time for regular dates','Explore places and experiences together','Celebrate little moments','Build a loving and supportive home'] },
+  { k:'Learning & Growth', ic:'📚', im:'library', v:'Become more knowledgeable, skilled, curious and confident.',
+    w:['Become comfortable using AI and new technologies','Understand financial markets, stocks and investing','Develop useful professional and business skills','Read more and stay informed','Explore subjects outside our comfort zone','Never stop learning'] },
+  { k:'Creativity & Entrepreneurship', ic:'🎨', im:'paint', v:'Build creative projects that bring us happiness, confidence and opportunities.',
+    p:['CocoaStorm — cakes & baking','Saymore — cards & stationery','Mosaic Moments — mosaic art','Sewing — blouses & clothing'],
+    w:['Create consistently','Improve our skills','Photograph and share our creations','Grow our Instagram presence','Turn creative ideas into tangible projects'] },
+  { k:'Financial Security & Our Future', ic:'🏡', im:'home', v:'Build a stable, secure and beautiful future together.',
+    w:['Achieve Canadian permanent residency','Save towards buying our dream home','Build our wedding fund','Plan our wedding','Improve financial knowledge','Develop better savings and money-management habits'] },
+  { k:'Travel & Experiences', ic:'✈️', im:'beach', v:'Enjoy life, explore the world and create unforgettable memories.',
+    w:['Take a one-week summer vacation','Explore new destinations','Enjoy day trips and weekend experiences','Discover new cafés, restaurants and activities','Make more time for fun, adventure and relaxation'] }
+];
+
+const COLLAGE = [
+  { im:'canada', cap:'Canadian PR', sub:'our future home', v:4 },
+  { im:'run', cap:'Move every day', sub:'health', v:0 },
+  { word:'GROW' },
+  { im:'cake', cap:'CocoaStorm', sub:'bake · shoot · post', v:3 },
+  { im:'wedding', cap:'Our wedding', sub:'fund & plan', v:4 },
+  { note:'One focused hour of learning, every weekday ✎' },
+  { im:'ai', cap:'Learn AI', sub:'& new tech', v:2 },
+  { im:'home', cap:'Dream home', sub:'save consistently', v:4 },
+  { im:'tea', cap:'Morning tea outside', sub:'slow mornings', v:1 },
+  { im:'couple', cap:'Date nights', sub:'every week', v:1 },
+  { word:'CREATE', r:'3deg' },
+  { im:'pottery', cap:'Pottery & clay', sub:'try new things', v:3 },
+  { im:'beach', cap:'Summer vacation', sub:'one whole week', v:5 },
+  { im:'stocks', cap:'Invest wisely', sub:'markets & money', v:2 },
+  { note:'Progress, not perfection ♥', c:'#ffd6e0' },
+  { im:'gym', cap:'Gym × 3', sub:'every week', v:0 },
+  { im:'mosaic', cap:'Mosaic Moments', sub:'make & share', v:3 },
+  { im:'sew', cap:'Sew our blouses', sub:'design & make', v:3 },
+  { im:'bowl', cap:'Eat well', sub:'home-cooked', v:0 },
+  { im:'cards', cap:'Saymore', sub:'cards & stationery', v:3 },
+  { word:'TOGETHER', r:'-2deg' },
+  { im:'cafe', cap:'New cafés', sub:'explore our city', v:5 },
+  { im:'savings', cap:'Save more', sub:'spend less', v:4 },
+  { im:'mountain', cap:'Adventures', sub:'day trips & weekends', v:5 }
+];
+
+const MISSIONS = [
+  ['🍁','Canadian PR','Make meaningful progress through the required process.'],
+  ['🏡','Dream home','Build consistent savings towards a house.'],
+  ['💍','Wedding','Develop the budget, savings and wedding plan.'],
+  ['💪','Health transformation','Become fitter, stronger and healthier through sustainable routines.'],
+  ['📚','Learning','Complete one focused learning hour every weekday.'],
+  ['🎂','CocoaStorm','Make more cakes, photograph them and post consistently.'],
+  ['💌','Saymore','Create new greeting cards and grow the brand.'],
+  ['🧩','Mosaic Moments','Complete and share more mosaic creations.'],
+  ['🧵','Sewing','Learn and make our own blouses.'],
+  ['🏖️','Summer vacation','Choose a destination, budget and plan a one-week holiday.'],
+  ['🏺','Creative exploration','Try pottery, sculpture, saree pleating, crochet and animation.']
+];
+
+const INCLUDE = [
+  ['☕','Morning tea outdoors, whatever the weather allows'],['🍲','Healthy home-cooked meals'],['🥗','More fruits, vegetables and protein-rich foods'],
+  ['🚶','Daily movement and fresh air'],['📖','Books, reading and learning'],['💻','One hour of weekday upskilling'],['🎨','Daily hobby and creative time'],
+  ['✏️','Family drawing sessions'],['🌙','Weekly date nights'],['🚗','Monthly family outings'],['✂️','Creative experiments and DIY projects'],
+  ['📵','Quality time without phones'],['🧭','Travel, new experiences and adventures'],['🛋️','Rest, relaxation and personal time'],
+  ['🖤','A personal wardrobe with a preference for black'],['💰','Regular financial planning and saving']
+];
+const NOTE_COLORS = ['#fff3a3','#ffd6e0','#cdeccd','#cfe4ff','#ffe0b8','#e7d9ff'];
+
+const AVOID = [
+  ['🚫','Lifestyle',['Alcohol','Casinos and gambling','Excessive soft drinks and sugary beverages','Mindless scrolling and unnecessary screen time','Using phones in bed']],
+  ['🍟','Food & Health',['Excessive junk food and heavily processed snacks','Relying on takeout too frequently','Mindless snacking','Extreme diets and unnecessary restrictions']],
+  ['⏳','Time & Money',['Impulsive spending','Unnecessary purchases','Procrastination and wasting time','Starting too many projects without progress','Neglecting family time and well-being']],
+  ['🧠','Mindset',['All-or-nothing thinking','Comparing our progress with others','Being afraid to try something new','Giving up because of a missed day','Treating rest as wasted time']]
+];
+
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+/* ---------- hero ---------- */
+$('#year').innerHTML = [...'2027'].map((d, i) => `<span class="letter" style="animation-delay:${.15 + i * .12}s">${d}</span>`).join('');
+['Learn something new','Take care of ourselves','Make beautiful things','Build something meaningful','Enjoy life along the way']
+  .forEach((t, i) => $('#chips').insertAdjacentHTML('beforeend', `<span class="chip" style="animation-delay:${.9 + i * .1}s">${t}</span>`));
+const FLOAT = [['tea',6,14,-8,1],['run',4,62,6],['cake',80,10,7],['beach',84,58,-6,1],['home',16,82,4],['canada',70,80,-4]];
+FLOAT.forEach(([k, x, y, r, keep], i) => $('#floaters').insertAdjacentHTML('beforeend',
+  `<div class="float-photo${keep ? ' keep' : ''}" data-depth="${(i % 3 + 1) * .04}" style="left:${x}%;top:${y}%;--r:${r}deg;animation-delay:${.4 + i * .15}s">${img(k, 360)}</div>`));
+
+function tickCountdown() {
+  const t = new Date(2027, 0, 1) - new Date();
+  if (t <= 0) { const dayOfYear = Math.floor((new Date() - new Date(2027, 0, 1)) / 864e5) + 1;
+    $('#countdown').innerHTML = dayOfYear <= 365 ? `Day <b>${dayOfYear}</b> of 365 — keep going.` : 'What a year. Time to dream again.'; return; }
+  const d = Math.floor(t / 864e5), h = Math.floor(t / 36e5) % 24, m = Math.floor(t / 6e4) % 60, s = Math.floor(t / 1e3) % 60;
+  $('#countdown').innerHTML = `<b>${d}</b> days <b>${pad(h)}</b>h <b>${pad(m)}</b>m <b>${pad(s)}</b>s until our year begins`;
+}
+tickCountdown(); setInterval(tickCountdown, 1000);
+
+/* ---------- collage ---------- */
+const pins = ['#c8553d','#2f6f62','#d9a441','#3f6e9a','#6b4a7a'];
+$('#collage').innerHTML = COLLAGE.map((c, i) => {
+  const r = c.r || `${rnd(-5, 5).toFixed(1)}deg`;
+  if (c.word) return `<div class="word reveal" style="--r:${r}">${c.word}</div>`;
+  if (c.note) return `<div class="note-card reveal" style="--r:${r};background:${c.c || '#fff6a8'}"><span class="pin" style="--pc:${pins[i % 5]}"></span>${c.note}</div>`;
+  const deco = i % 2 ? `<span class="tape" style="--tr:${rnd(-8, 8).toFixed(1)}deg"></span>` : `<span class="pin" style="--pc:${pins[i % 5]}"></span>`;
+  return `<div class="polaroid reveal" tabindex="0" role="button" data-v="${c.v}" style="--r:${r};transition-delay:${(i % 6) * 60}ms">${deco}
+    <div class="ph">${img(c.im, 520, c.cap)}</div><div class="cap">${c.cap}</div><div class="sub">${c.sub}</div></div>`;
+}).join('');
+$('#collage').addEventListener('click', e => { const p = e.target.closest('.polaroid'); if (p) openVision(+p.dataset.v, p.querySelector('img').src); });
+$('#collage').addEventListener('keydown', e => { const p = e.target.closest('.polaroid'); if (p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); p.click(); } });
+
+/* ---------- actions ---------- */
+const TABS = [['daily','Daily routines'],['weekly','Weekly commitments'],['monthly','Monthly commitments']];
+$('#tabs').innerHTML = TABS.map(([k, l], i) => `<button class="tab${i ? '' : ' on'}" role="tab" data-p="${k}">${l}</button>`).join('');
+const isWeekday = (() => { const d = now.getDay(); return d > 0 && d < 6; })();
+const tick = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+$('#panels').innerHTML = TABS.map(([p, l], pi) => {
+  const groups = DATA[p].map((g, gi) => {
+    const off = g.weekday && !isWeekday;
+    const items = g.items.map((t, ii) => { const id = `${p}-${gi}-${ii}`;
+      return `<label class="check"><input type="checkbox" data-id="${id}" data-p="${p}" ${S.checks[p].done[id] ? 'checked' : ''} ${off ? 'disabled' : ''}><span class="box">${tick}</span><span class="t">${esc(t)}</span></label>`; }).join('');
+    const topics = g.topics ? `<div class="sublist">${g.topics.map(x => `<span>${x}</span>`).join('')}</div>` : '';
+    const hobby = g.hobby ? `<div class="hobby-pick"><div><div style="font-size:.78rem;color:var(--ink-soft)">Today's hobby idea</div><b id="hobbyName"></b></div><button class="btn" id="shuffle">Shuffle ↻</button></div>` : '';
+    return `<div class="group reveal" style="--gc:${g.c}"><h3><span>${g.ic}</span>${g.t}</h3><div class="hint">${off ? 'Weekend — rest day for learning 🌤' : (g.hint || '&nbsp;')}</div>${items}${topics}${hobby}</div>`;
+  }).join('');
+  const label = { daily: 'Today', weekly: 'This week', monthly: 'This month' }[p];
+  return `<div class="panel${pi ? '' : ' on'}" data-p="${p}"><div class="ring-row"><div class="ring"><svg width="104" height="104"><circle class="bg" cx="52" cy="52" r="44"/><circle class="fg" cx="52" cy="52" r="44" stroke-dasharray="276.5" stroke-dashoffset="276.5"/></svg><span>0%</span></div>
+    <div class="ring-txt"><h3>${label}</h3><p class="cnt"></p></div></div><div class="groups">${groups}</div></div>`;
+}).join('');
+$('#resetNote').textContent = `Daily list resets each morning · Weekly resets each Monday (${weekKey}) · Monthly resets on the 1st`;
+
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (!b) return;
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t === b));
+  document.querySelectorAll('.panel').forEach(pn => { pn.classList.toggle('on', pn.dataset.p === b.dataset.p); if (pn.dataset.p === b.dataset.p) pn.querySelectorAll('.reveal').forEach(r => r.classList.add('in')); });
+  updateRing(b.dataset.p); });
+
+function updateRing(p) {
+  const pn = document.querySelector(`.panel[data-p="${p}"]`); const boxes = [...pn.querySelectorAll('input:not(:disabled)')];
+  const done = boxes.filter(b => b.checked).length, pct = boxes.length ? Math.round(done / boxes.length * 100) : 0;
+  pn.querySelector('.fg').style.strokeDashoffset = 276.5 * (1 - pct / 100);
+  pn.querySelector('.ring span').textContent = pct + '%'; pn.querySelector('.cnt').textContent = `${done} of ${boxes.length} done`;
+  return pct;
+}
+TABS.forEach(([p]) => updateRing(p));
+$('#panels').addEventListener('change', e => { const c = e.target; if (!c.dataset.id) return;
+  const p = c.dataset.p; if (c.checked) S.checks[p].done[c.dataset.id] = 1; else delete S.checks[p].done[c.dataset.id]; save();
+  if (updateRing(p) === 100 && c.checked) { confetti(); toast({ daily: 'Every daily action done. Proud of us! 🎉', weekly: 'A full week, done! 🎉', monthly: 'Whole month complete! 🎉' }[p]); }
+  else if (c.checked) { const g = c.closest('.group'); if ([...g.querySelectorAll('input:not(:disabled)')].every(x => x.checked)) toast(`${g.querySelector('h3').textContent.trim()} ✓ complete`); }
+});
+
+const hobbyIdx = (() => { const d = Math.floor(new Date(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5); return d % HOBBIES.length; })();
+let hi = S.hobbyDay === dayKey ? S.hobby : hobbyIdx;
+const setHobby = () => { const el = $('#hobbyName'); el.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 400, easing: 'ease-out' }); el.textContent = HOBBIES[hi]; };
+setHobby();
+$('#shuffle').addEventListener('click', () => { hi = (hi + 1 + Math.floor(Math.random() * (HOBBIES.length - 1))) % HOBBIES.length; S.hobby = hi; S.hobbyDay = dayKey; save(); setHobby(); });
+
+/* ---------- visions ---------- */
+$('#visionGrid').innerHTML = VISIONS.map((v, i) => `<article class="vision reveal" data-v="${i}" style="transition-delay:${(i % 3) * 120}ms">${img(v.im, 900, v.k)}
+  <div class="vc"><div class="kick">${v.ic} Vision ${i + 1}</div><h3>${v.k}</h3><p class="vtext">${v.v}</p>
+  ${v.p ? `<div class="proj">${v.p.map(x => `<span>${x}</span>`).join('')}</div>` : ''}<ul>${v.w.map(x => `<li>${x}</li>`).join('')}</ul></div></article>`).join('');
+$('#visionGrid').addEventListener('click', e => { const v = e.target.closest('.vision'); if (v) v.classList.toggle('open'); });
+
+/* ---------- modal ---------- */
+const modal = $('#modal');
+function openVision(i, src) { const v = VISIONS[i];
+  $('#mbox').innerHTML = `<img src="${src.replace(/w=\d+/, 'w=1000')}" alt=""><div class="mtxt"><div class="kick" style="letter-spacing:.2em;font-size:.75rem;color:var(--accent);text-transform:uppercase">${v.ic} Vision</div>
+    <h3>${v.k}</h3><p class="vtext">${v.v}</p>${v.p ? `<p style="font-weight:600;margin:10px 0 4px">Our projects</p><ul>${v.p.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}
+    <p style="font-weight:600;margin:12px 0 4px">We want to</p><ul>${v.w.map(x => `<li>${x}</li>`).join('')}</ul></div>`;
+  modal.classList.add('on'); modal.setAttribute('aria-hidden', 'false'); $('#mclose').focus(); }
+const closeModal = () => { modal.classList.remove('on'); modal.setAttribute('aria-hidden', 'true'); };
+modal.addEventListener('click', e => { if (e.target === modal || e.target.id === 'mclose') closeModal(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+/* ---------- missions ---------- */
+$('#missionGrid').innerHTML = MISSIONS.map(([ic, t, d], i) => { const v = S.missions[i] || 0;
+  return `<div class="mission reveal" style="transition-delay:${(i % 4) * 80}ms"><div class="ic">${ic}</div><h3>${t}</h3><p>${d}</p>
+  <div class="bar"><i style="width:${v}%"></i></div><div class="mrow"><input type="range" min="0" max="100" step="5" value="${v}" data-i="${i}" aria-label="${t} progress"><b>${v}%</b></div></div>`; }).join('');
+function updateOverall() { const vals = MISSIONS.map((_, i) => S.missions[i] || 0); const avg = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
+  $('#overallPct').textContent = avg + '%'; $('#overallBar').style.width = avg + '%'; }
+updateOverall();
+$('#missionGrid').addEventListener('input', e => { const r = e.target; if (r.type !== 'range') return; const v = +r.value, m = r.closest('.mission');
+  m.querySelector('.bar i').style.width = v + '%'; m.querySelector('b').textContent = v + '%'; S.missions[r.dataset.i] = v; save(); updateOverall(); });
+$('#missionGrid').addEventListener('change', e => { if (e.target.type === 'range' && +e.target.value === 100) { confetti(); toast(`${MISSIONS[e.target.dataset.i][1]} — mission accomplished! 🎉`); } });
+
+/* ---------- lifestyle & avoid ---------- */
+$('#notes').innerHTML = INCLUDE.map(([e, t], i) => `<div class="sticky reveal" style="--r:${rnd(-3.5, 3.5).toFixed(1)}deg;background:${NOTE_COLORS[i % NOTE_COLORS.length]};transition-delay:${(i % 4) * 70}ms"><span class="em">${e}</span>${t}</div>`).join('');
+$('#avGrid').innerHTML = AVOID.map(([e, t, l], i) => `<div class="av reveal" style="transition-delay:${i * 100}ms"><h3><span>${e}</span>${t}</h3><ul>${l.map(x => `<li><span class="x">${x}</span></li>`).join('')}</ul></div>`).join('');
+
+/* ---------- promise word reveal ---------- */
+const pt = $('#promiseText'); pt.innerHTML = pt.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
+const words = [...pt.querySelectorAll('.w')];
+
+/* ---------- reveal on scroll ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal, .av').forEach(el => io.observe(el));
+
+/* ---------- scroll effects ---------- */
+const nav = $('#nav'), bar = $('#scrollbar'), links = [...nav.querySelectorAll('a')], secs = links.map(a => $(a.getAttribute('href')));
+const floaters = [...document.querySelectorAll('.float-photo')];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ticking = false;
+function onScroll() {
+  const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+  bar.style.width = (y / h * 100) + '%'; nav.classList.toggle('show', y > innerHeight * .6);
+  let cur = 0; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .4) cur = i; }); links.forEach((a, i) => a.classList.toggle('active', i === cur && y > innerHeight * .6));
+  if (!reduce && y < innerHeight) floaters.forEach(f => f.style.setProperty('--sy', `${-y * +f.dataset.depth * 6}px`));
+  const r = pt.getBoundingClientRect(), prog = Math.min(1, Math.max(0, (innerHeight * .85 - r.top) / (r.height + innerHeight * .35)));
+  const lit = Math.round(prog * words.length); words.forEach((w, i) => w.classList.toggle('lit', i < lit || reduce));
+  if (lit >= words.length || reduce) $('#sign').classList.add('in');
+  ticking = false;
+}
+addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
+onScroll();
+
+/* hero mouse parallax */
+if (!reduce) $('.hero').addEventListener('mousemove', e => { const cx = e.clientX / innerWidth - .5, cy = e.clientY / innerHeight - .5;
+  floaters.forEach(f => { const d = +f.dataset.depth * 260; f.style.setProperty('--mx', `${cx * d}px`); f.style.setProperty('--my', `${cy * d}px`); }); });
+
+/* ---------- toast ---------- */
+let tt; function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2800); }
+
+/* ---------- confetti ---------- */
+const cv = $('#confetti'), cx = cv.getContext('2d'); let parts = [], raf;
+function confetti() { if (reduce) return; cv.width = innerWidth; cv.height = innerHeight;
+  const cols = ['#c8553d','#d9a441','#2f6f62','#3f6e9a','#6b4a7a','#ffd6e0'];
+  for (let i = 0; i < 160; i++) parts.push({ x: innerWidth / 2 + rnd(-80, 80), y: innerHeight * .55, vx: rnd(-9, 9), vy: rnd(-17, -6), s: rnd(5, 10), r: rnd(0, 6.28), vr: rnd(-.25, .25), c: cols[i % cols.length], life: 0 });
+  cancelAnimationFrame(raf); (function step() { cx.clearRect(0, 0, cv.width, cv.height);
+    parts.forEach(p => { p.vy += .38; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life++;
+      cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.globalAlpha = Math.max(0, 1 - p.life / 150); cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); cx.restore(); });
+    parts = parts.filter(p => p.life < 150 && p.y < cv.height + 40); if (parts.length) raf = requestAnimationFrame(step); else cx.clearRect(0, 0, cv.width, cv.height); })(); }
+
+/* ---------- export / import / print ---------- */
+$('#exportBtn').addEventListener('click', () => { const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' })); a.download = `vision-board-progress-${dayKey}.json`; a.click(); URL.revokeObjectURL(a.href); toast('Progress exported'); });
+$('#importFile').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return;
+  try { const d = JSON.parse(await f.text()); if (typeof d !== 'object' || !d) throw 0; localStorage.setItem(KEY, JSON.stringify(d)); toast('Progress imported — reloading…'); setTimeout(() => location.reload(), 900); }
+  catch { toast('That file could not be read'); } });
+$('#printBtn').addEventListener('click', () => { document.querySelectorAll('.reveal').forEach(r => r.classList.add('in')); words.forEach(w => w.classList.add('lit')); setTimeout(print, 300); });
+})();
+</script>
+</body>
+</html>
+
